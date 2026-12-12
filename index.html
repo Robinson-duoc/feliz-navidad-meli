@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad, Melany (Meli) 🎄🌹 — Siempre Contigo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1f070c;
+            --bg-mid: #3a0b16;
+            --crimson: #9e1933;
+            --rose-primary: #d92b4b;
+            --rose-soft: #ff758f;
+            --rose-blush: #ffb3c1;
+            --cream-text: #fff0f3;
+            --gold-accent: #f4c095;
+            --card-bg: rgba(58, 11, 22, 0.72);
+            --card-border: rgba(255, 117, 143, 0.32);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at top center, #4a0e1c 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+            color: var(--cream-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.65;
+        }
+
+        /* Pétalos cayendo */
+        #petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -40px;
+            background: linear-gradient(135deg, #ff4d6d, #a4133c);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.75;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-40px) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(45px);
+                opacity: 0;
+            }
+        }
+
+
+        /* Copos de nieve navideños sutiles */
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 240, 243, 0.8);
+            font-size: 13px;
+            user-select: none;
+            text-shadow: 0 0 6px rgba(244, 192, 149, 0.7);
+            animation: snowFall linear infinite;
+        }
+
+        @keyframes snowFall {
+            0% {
+                transform: translateY(-20px) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(105vh) translateX(-35px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .christmas-banner {
+            margin: 18px auto 0;
+            max-width: 650px;
+            background: linear-gradient(135deg, rgba(158, 25, 51, 0.45), rgba(45, 106, 79, 0.35));
+            border: 1px solid rgba(244, 192, 149, 0.45);
+            border-radius: 16px;
+            padding: 12px 18px;
+            color: #fff0f3;
+            font-size: 0.96rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Reproductor flotante */
+        .music-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(31, 7, 12, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--rose-soft);
+            border-radius: 50px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(217, 43, 75, 0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .music-bar:hover {
+            transform: translateY(-3px);
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, var(--rose-primary), var(--crimson));
+            border: none;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 3px 10px rgba(217, 43, 75, 0.5);
+            transition: transform 0.2s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.82rem;
+        }
+
+        .music-title {
+            font-weight: 700;
+            color: var(--rose-blush);
+        }
+
+        .music-status {
+            font-size: 0.72rem;
+            color: #ffccd5;
+            opacity: 0.85;
+        }
+
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 14px;
+        }
+
+        .equalizer span {
+            width: 3px;
+            background: var(--rose-soft);
+            border-radius: 2px;
+            animation: eq 0.8s ease-in-out infinite alternate;
+        }
+
+        .equalizer.paused span {
+            animation-play-state: paused;
+            height: 4px !important;
+        }
+
+        .equalizer span:nth-child(1) { height: 6px; animation-delay: 0.1s; }
+        .equalizer span:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+        .equalizer span:nth-child(3) { height: 9px; animation-delay: 0.2s; }
+        .equalizer span:nth-child(4) { height: 12px; animation-delay: 0.4s; }
+
+        @keyframes eq {
+            from { height: 4px; }
+            to { height: 14px; }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+
+        /* Rosas decorativas en esquinas */
+        .corner-rose {
+            position: fixed;
+            width: 140px;
+            height: 140px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.85;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+        }
+
+        .corner-tl { top: -15px; left: -15px; transform: rotate(-15deg); }
+        .corner-tr { top: -15px; right: -15px; transform: scaleX(-1) rotate(-15deg); }
+
+        /* Hero / Encabezado */
+        header {
+            text-align: center;
+            padding: 35px 25px;
+            background: linear-gradient(145deg, rgba(158, 25, 51, 0.35), rgba(31, 7, 12, 0.75));
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(217, 43, 75, 0.28);
+            border: 1px solid var(--rose-soft);
+            color: var(--rose-blush);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.1rem, 5vw, 3.3rem);
+            color: #fff;
+            text-shadow: 0 3px 15px rgba(217, 43, 75, 0.6);
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: var(--rose-soft);
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 1.08rem;
+            color: #ffccd5;
+            max-width: 660px;
+            margin: 0 auto 20px;
+        }
+
+        .rose-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .rose-divider::before,
+        .rose-divider::after {
+            content: "";
+            height: 1px;
+            width: 90px;
+            background: linear-gradient(90deg, transparent, var(--rose-soft), transparent);
+        }
+
+        /* Tarjetas generales */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 117, 143, 0.6);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--rose-blush);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        /* Sección Cómo nos conocimos + Foto IG */
+        .origin-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 28px;
+            background: linear-gradient(145deg, rgba(164, 19, 60, 0.35), rgba(31, 7, 12, 0.82));
+        }
+
+        .ig-frame-wrapper {
+            flex: 0 0 auto;
+            margin: 0 auto;
+            position: relative;
+            width: 190px;
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ig-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, #ff758f, #d92b4b, #f4c095, #a4133c);
+            box-shadow: 0 0 25px rgba(255, 117, 143, 0.55);
+            animation: pulseGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 18px rgba(255, 117, 143, 0.45); }
+            to { box-shadow: 0 0 32px rgba(255, 117, 143, 0.85); }
+        }
+
+        .ig-photo {
+            width: 176px;
+            height: 176px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #2b0610;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ig-badge {
+            position: absolute;
+            bottom: -6px;
+            z-index: 3;
+            background: linear-gradient(135deg, #d92b4b, #800f2f);
+            border: 1px solid #ffb3c1;
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .origin-content {
+            flex: 1 1 320px;
+        }
+
+        .origin-quote {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: rgba(255, 117, 143, 0.14);
+            border-left: 3px solid var(--gold-accent);
+            border-radius: 0 12px 12px 0;
+            font-weight: 600;
+            color: var(--gold-accent);
+            font-style: italic;
+        }
+
+        /* Carta principal */
+        .letter-text p {
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+            color: #ffe5ec;
+        }
+
+        .letter-highlight {
+            background: rgba(217, 43, 75, 0.2);
+            border-left: 4px solid var(--rose-primary);
+            padding: 14px 18px;
+            border-radius: 0 14px 14px 0;
+            font-style: italic;
+            color: #fff;
+            margin: 18px 0;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--gold-accent);
+            margin-top: 20px;
+        }
+
+
+        /* Sección Recuerdos & Detalles de Meli */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .memory-card {
+            background: rgba(31, 7, 12, 0.82);
+            border: 1px solid rgba(255, 117, 143, 0.35);
+            border-radius: 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(217, 43, 75, 0.38);
+            border-color: var(--gold-accent);
+        }
+
+        .memory-img-wrap {
+            width: 100%;
+            height: 360px;
+            background: #170408;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: zoom-in;
+            position: relative;
+        }
+
+        .memory-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .memory-card:hover .memory-img-wrap img {
+            transform: scale(1.03);
+        }
+
+        .zoom-hint {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(31, 7, 12, 0.85);
+            border: 1px solid var(--rose-soft);
+            color: var(--rose-blush);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .memory-caption {
+            padding: 18px 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .memory-caption h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-accent);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .memory-caption p {
+            color: #ffe5ec;
+            font-size: 0.95rem;
+        }
+
+        /* Lightbox para ver las imágenes en grande */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 2, 5, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+        }
+
+        .lightbox-overlay img {
+            max-width: 94vw;
+            max-height: 90vh;
+            border-radius: 16px;
+            border: 2px solid var(--rose-soft);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Botón de abrazo virtual */
+        .hug-section {
+            text-align: center;
+            padding: 26px;
+            background: linear-gradient(135deg, rgba(158, 25, 51, 0.45), rgba(89, 13, 34, 0.65));
+        }
+
+        .hug-btn {
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(201, 24, 74, 0.5);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hug-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 28px rgba(255, 77, 109, 0.7);
+        }
+
+        .hug-btn:active {
+            transform: scale(0.97);
+        }
+
+        #hug-feedback {
+            margin-top: 15px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--rose-blush);
+            min-height: 28px;
+        }
+
+        /* Galería de Dúos Inseparables */
+        .duos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .duo-card {
+            background: rgba(31, 7, 12, 0.78);
+            border: 1px solid rgba(255, 117, 143, 0.28);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .duo-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 26px rgba(217, 43, 75, 0.35);
+            border-color: var(--rose-soft);
+        }
+
+        .duo-art {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: #170408;
+            cursor: zoom-in;
+        }
+
+        .duo-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .duo-card:hover .duo-art img {
+            transform: scale(1.04);
+        }
+
+        .duo-body {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .duo-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .duo-desc {
+            font-size: 0.93rem;
+            color: #ffccd5;
+        }
+
+        .duo-tag {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--rose-soft);
+            background: rgba(217, 43, 75, 0.18);
+            padding: 4px 10px;
+            border-radius: 12px;
+            align-self: flex-start;
+        }
+
+        /* Tarjetas "Abre cuando..." */
+        .open-when-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .envelope-btn {
+            background: linear-gradient(145deg, rgba(164, 19, 60, 0.45), rgba(43, 6, 16, 0.85));
+            border: 1px solid rgba(255, 117, 143, 0.35);
+            border-radius: 18px;
+            padding: 20px 16px;
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .envelope-btn:hover {
+            transform: translateY(-4px);
+            background: linear-gradient(145deg, rgba(201, 24, 74, 0.65), rgba(58, 11, 22, 0.9));
+            border-color: var(--rose-blush);
+        }
+
+        .envelope-icon {
+            font-size: 2rem;
+        }
+
+        /* Modal para mensajes */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 3, 6, 0.82);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: linear-gradient(160deg, #3a0b16, #1f070c);
+            border: 2px solid var(--rose-soft);
+            border-radius: 24px;
+            max-width: 480px;
+            width: 100%;
+            padding: 28px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            animation: popIn 0.28s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.88); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--rose-blush);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .modal-box p {
+            color: #ffe5ec;
+            font-size: 1.02rem;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background: var(--rose-primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Botón de descarga */
+        .footer-actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .download-btn {
+            background: transparent;
+            border: 1.5px solid var(--rose-soft);
+            color: var(--rose-blush);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .download-btn:hover {
+            background: var(--rose-primary);
+            color: #fff;
+            border-color: var(--rose-primary);
+        }
+
+        /* Corazones flotantes al dar abrazo */
+        .floating-heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 150;
+            animation: floatUp 2.2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-180px) scale(1.4); opacity: 0; }
+        }
+
+        /* Contenedor oculto del reproductor de YouTube */
+        #yt-hidden-wrapper {
+            position: fixed;
+            width: 1px;
+            height: 1px;
+            opacity: 0.01;
+            pointer-events: none;
+            bottom: 0;
+            left: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pétalos de rosa cayendo -->
+    <div id="petals-container"></div>
+
+    <!-- Rosas SVG decorativas en esquinas -->
+    <svg class="corner-rose corner-tl" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="42" fill="#800f2f" opacity="0.55"/>
+        <path d="M60 22 C82 22, 98 38, 98 60 C98 82, 82 98, 60 98 C38 98, 22 82, 22 60 C22 38, 38 22, 60 22 Z" fill="#a4133c"/>
+        <path d="M60 30 C76 30, 90 44, 90 60 C90 76, 76 90, 60 90 C44 90, 30 76, 30 60 C30 44, 44 30, 60 30 Z" fill="#c9184a"/>
+        <path d="M60 38 C72 38, 82 48, 82 60 C82 72, 72 82, 60 82 C48 82, 38 72, 38 60 C38 48, 48 38, 60 38 Z" fill="#ff4d6d"/>
+        <path d="M60 46 C68 46, 74 52, 74 60 C74 68, 68 74, 60 74 C52 74, 46 68, 46 60 C46 52, 52 46, 60 46 Z" fill="#ff758f"/>
+        <path d="M88 85 Q108 92 102 110 Q85 104 88 85 Z" fill="#2d6a4f"/>
+        <path d="M25 88 Q8 96 16 112 Q32 104 25 88 Z" fill="#40916c"/>
+    </svg>
+
+    <svg class="corner-rose corner-tr" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="42" fill="#800f2f" opacity="0.55"/>
+        <path d="M60 22 C82 22, 98 38, 98 60 C98 82, 82 98, 60 98 C38 98, 22 82, 22 60 C22 38, 38 22, 60 22 Z" fill="#a4133c"/>
+        <path d="M60 30 C76 30, 90 44, 90 60 C90 76, 76 90, 60 90 C44 90, 30 76, 30 60 C30 44, 44 30, 60 30 Z" fill="#c9184a"/>
+        <path d="M60 38 C72 38, 82 48, 82 60 C82 72, 72 82, 60 82 C48 82, 38 72, 38 60 C38 48, 48 38, 60 38 Z" fill="#ff4d6d"/>
+        <path d="M60 46 C68 46, 74 52, 74 60 C74 68, 68 74, 60 74 C52 74, 46 68, 46 60 C46 52, 52 46, 60 46 Z" fill="#ff758f"/>
+        <path d="M88 85 Q108 92 102 110 Q85 104 88 85 Z" fill="#2d6a4f"/>
+        <path d="M25 88 Q8 96 16 112 Q32 104 25 88 Z" fill="#40916c"/>
+    </svg>
+
+    <div class="container">
+        <!-- Encabezado -->
+        <header>
+            <div class="badge">🎄✨ Feliz Navidad, Meli • Mi mejor amiga en el mundo 🌹✨</div>
+            <h1>Para ti, <span>Melany</span></h1>
+            <p class="subtitle">
+                Mi <strong>Meli</strong>, mi personita favorita al otro lado de la pantalla. Aunque nos separen kilómetros, nuestra amistad es de las cosas más reales y bonitas que tengo.
+            </p>
+            <div class="rose-divider">
+                <span>🎄🌹✨❤️✨🌹🎄</span>
+            </div>
+            <div class="christmas-banner">
+                🎁 <strong>Un detallito navideño hecho con el corazón:</strong> Quería darte un regalo especial esta Navidad que puedas abrir siempre y escuchar nuestra canción mientras lees cuánto valoro tu amistad. ✨
+            </div>
+        </header>
+
+        <!-- Carta Principal -->
+        <section class="card">
+            <h2 class="section-title">🎄🌹 Feliz Navidad, Meli — Una carta para recordarte lo valiosa que eres</h2>
+            <div class="letter-text">
+                <p>
+                    Querida <strong>Meli</strong>,
+                </p>
+                <p>
+                    Hice este rincón especialmente para ti porque quiero que, sin importar qué día sea ni cómo te sientas hoy, tengas un lugar al que volver para recordar que <strong>nunca estás sola</strong>.
+                </p>
+                <p>
+                    Sé que pasaste por una separación difícil y que a veces el corazón pesa más de la cuenta. Quiero que sepas que admiro muchísimo tu fuerza, tu forma de seguir adelante y esa luz tan bonita que tienes incluso en los días nublados. No mereces menos que paz, cariño sincero y alguien que valore el gran corazón que tienes.
+                </p>
+                <div class="letter-highlight">
+                    “Gracias por escuchar mis problemas sin juzgarme, por quedarte cuando las cosas se ponían complicadas y por cada video de amistad que me mandas a diario. Cada uno de esos detallitos me saca una sonrisa y me recuerda la suerte que tengo de llamarte mi mejor amiga.”
+                </div>
+                <p>
+                    Aunque seamos amigos virtuales y no pueda darte un abrazo en persona ahora mismo, mi apoyo hacia ti no conoce distancias. Aquí voy a estar siempre: para escucharte a cualquier hora, para reírnos de tonterías, para animarte cuando estés triste y para recordarte lo increíble que eres cada vez que se te olvide.
+                </p>
+                <p>
+                    En esta <strong>Navidad</strong>, mi mayor deseo para ti es que la paz, la alegría y las cosas bonitas abracen tu corazón. Que estas fiestas marquen el inicio de una etapa llena de luz, tranquilidad y motivos para sonreír, sabiendo siempre que tienes a tu mejor amigo incondicional celebrando cada paso tuyo. 🎄✨
+                </p>
+                <div class="signature">
+                    ¡Feliz Navidad! Con todo mi cariño, tu mejor amigo Robinson que siempre estará para ti 🎄❤️🌹
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Sección: Cómo nos conocimos + Foto de IG -->
+        <section class="card origin-card">
+            <div class="ig-frame-wrapper">
+                <div class="ig-ring"></div>
+                <img class="ig-photo" src="perfil.jpg" alt="Foto de Meli">
+                <span class="ig-badge">🌹 Mi Meli ✨</span>
+            </div>
+            <div class="origin-content">
+                <h2 class="section-title">📱 Cómo empezó nuestra historia...</h2>
+                <p style="color: #ffe5ec; font-size: 1.04rem; margin-bottom: 12px;">
+                    Un día estaba viendo videos en TikTok hasta que me apareció un video para hacer amigos. Estaba buscando a alguien para poder conocer y salir de mi zona de confort —ya que suelo ser una persona tímida—, hasta que te vi a ti.
+                </p>
+                <p style="color: #ffe5ec; font-size: 1.04rem;">
+                    Me animé a mandarte un mensaje, y desde ese día gané a <strong>la mejor amiga de todo el mundo</strong>.
+                </p>
+                <div class="origin-quote">
+                    “En esta y en cada vida, te elegiría a ti por sobre todos.” ❤️🌹
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Sección: Detalles que jamás olvidaré (Carta de Cumpleaños y Redes Sociales) -->
+        <section class="card">
+            <h2 class="section-title">🏆 Detalles tuyos que guardo en el alma</h2>
+            <p style="color: #ffccd5; margin-bottom: 6px;">
+                Porque una mejor amiga como tú no solo está en las difíciles, también presume nuestra amistad con orgullo y hace detalles inolvidables:
+            </p>
+            <div class="memories-grid">
+                <div class="memory-card">
+                    <div class="memory-img-wrap" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="recuerdo.jpg" alt="Meli presumiendo a Robinson en redes sociales">
+                        <span class="zoom-hint">🔍 Tocar para ampliar</span>
+                    </div>
+                    <div class="memory-caption">
+                        <div>
+                            <h3>✨ Cuando me presumiste en todas tus redes</h3>
+                            <p>
+                                Ver cómo compartías fotos y palabras tan bonitas sobre mí sin miedo a que todo el mundo supiera que somos mejores amigos es algo que me llenó el corazón de orgullo. Gracias por darme ese lugar tan especial en tu vida, Meli.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-img-wrap" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="carta.webp" alt="Carta de cumpleaños para Robinson de Meli">
+                        <span class="zoom-hint">🔍 Tocar para ampliar</span>
+                    </div>
+                    <div class="memory-caption">
+                        <div>
+                            <h3>🎂 La carta que me hiciste para mi cumpleaños</h3>
+                            <p>
+                                “Querido amigo Che, feliz cumple... gracias por ser un amigo, por todas las charlas y los memes”. Cada palabra de esta cartita la guardo como un tesoro porque demuestra el corazón gigante que tienes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Abrazo Virtual -->
+        <section class="card hug-section">
+            <h2 class="section-title" style="justify-content: center;">🫂 Envío de abrazo a distancia</h2>
+            <p style="margin-bottom: 18px; color: #ffccd5;">
+                Cada vez que extrañes un abrazo o tengas un día pesado, presiona este botón:
+            </p>
+            <button class="hug-btn" onclick="sendVirtualHug()">
+                <span>🌹</span> Mandar un abrazo gigante a Meli <span>❤️</span>
+            </button>
+            <div id="hug-feedback"></div>
+        </section>
+
+        <!-- Galería de Personajes Siempre Juntos -->
+        <section class="card">
+            <h2 class="section-title">✨ Dúos Inseparables (Como tú y yo)</h2>
+            <p style="color: #ffccd5; margin-bottom: 10px;">
+                Porque las mejores amistades siempre van juntas, pase lo que pase:
+            </p>
+
+            <div class="duos-grid">
+                <!-- Dúo 1: Sonic y Hatsune Miku -->
+                <div class="duo-card">
+                    <div class="duo-art" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="miku_sonic.jpg" alt="Sonic & Hatsune Miku">
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="duo-body">
+                        <div>
+                            <h3 class="duo-title">Sonic & Hatsune Miku</h3>
+                            <p class="duo-desc">Velocidad, música y alegría pura. Dos mundos distintos que juntos hacen el mejor equipo.</p>
+                        </div>
+                        <span class="duo-tag">💙 Ritmo & Energía Juntos</span>
+                    </div>
+                </div>
+
+                <!-- Dúo 2: Yuji Itadori y Nobara Kugisaki -->
+                <div class="duo-card">
+                    <div class="duo-art" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="yuji_nobara.jpg" alt="Itadori & Nobara">
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="duo-body">
+                        <div>
+                            <h3 class="duo-title">Itadori & Nobara</h3>
+                            <p class="duo-desc">Complicidad total, risas compartidas y cuidarse las espaldas en las buenas y en las difíciles.</p>
+                        </div>
+                        <span class="duo-tag">🔥 Mejores Amigos a Prueba de Todo</span>
+                    </div>
+                </div>
+
+                <!-- Dúo 3: Gatitos abrazados siempre juntos -->
+                <div class="duo-card">
+                    <div class="duo-art" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="gatitos.jpg" alt="Gatitos Inseparables">
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="duo-body">
+                        <div>
+                            <h3 class="duo-title">Gatitos Inseparables</h3>
+                            <p class="duo-desc">Siempre apapachándose y acompañándose en silencio o con ronroneos cuando el mundo afuera pesa.</p>
+                        </div>
+                        <span class="duo-tag">🐾 Siempre Juntos, Meli</span>
+                    </div>
+                </div>
+
+                <!-- Dúo 4: South Park - Stan Marsh & Kyle Broflovski -->
+                <div class="duo-card">
+                    <div class="duo-art" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="Stan_Kyle.jpg" alt="Stan & Kyle (South Park)">
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="duo-body">
+                        <div>
+                            <h3 class="duo-title">Stan & Kyle (South Park)</h3>
+                            <p class="duo-desc">“Súper mejores amigos” contra todas las locuras del mundo, siempre apoyándose pase lo que pase.</p>
+                        </div>
+                        <span class="duo-tag">🏔️ Súper Mejores Amigos</span>
+                    </div>
+                </div>
+
+                <!-- Dúo 5: Finn y Jake (Hora de Aventura) -->
+                <div class="duo-card">
+                    <div class="duo-art" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="finn_jake.webp" alt="Finn & Jake">
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="duo-body">
+                        <div>
+                            <h3 class="duo-title">Finn & Jake</h3>
+                            <p class="duo-desc">Hermanos de corazón: siempre listos para escuchar, dar un buen consejo y vivir mil aventuras juntos.</p>
+                        </div>
+                        <span class="duo-tag">⚔️ Hermanos por Elección</span>
+                    </div>
+                </div>
+
+                <!-- Dúo 6: Kuromi & My Melody -->
+                <div class="duo-card">
+                    <div class="duo-art" onclick="openLightbox(this.querySelector('img').src)">
+                        <img src="Kuromi_Melody.jpg" alt="Kuromi & My Melody">
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="duo-body">
+                        <div>
+                            <h3 class="duo-title">Kuromi & My Melody</h3>
+                            <p class="duo-desc">Personalidades opuestas que se complementan perfecto y siempre vuelven a estar juntas.</p>
+                        </div>
+                        <span class="duo-tag">🎀 Complemento Perfecto</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sobres "Abre cuando..." -->
+        <section class="card">
+            <h2 class="section-title">💌 Abre cuando necesites a tu mejor amigo...</h2>
+            <p style="color: #ffccd5;">Toca cualquier sobrecito según lo que sientas en este momento:</p>
+            <div class="open-when-grid">
+                <button class="envelope-btn" onclick="openMessage('sad')">
+                    <span class="envelope-icon">🌧️</span>
+                    <span>Abre cuando te sientas triste o extrañes el pasado</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('alone')">
+                    <span class="envelope-icon">🌙</span>
+                    <span>Abre cuando sientas que estás sola</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('video')">
+                    <span class="envelope-icon">📱</span>
+                    <span>Abre cuando me mandes un video diario</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('doubt')">
+                    <span class="envelope-icon">🌹</span>
+                    <span>Abre cuando dudes de lo mucho que vales</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('sleep')">
+                    <span class="envelope-icon">🌌</span>
+                    <span>Abre cuando no puedas dormir y pienses demasiado</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('happy')">
+                    <span class="envelope-icon">✨</span>
+                    <span>Abre cuando te pase algo lindo y quieras contármelo</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('distance')">
+                    <span class="envelope-icon">🗺️</span>
+                    <span>Abre cuando desearías que estuviéramos cerca</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('cry')">
+                    <span class="envelope-icon">🫂</span>
+                    <span>Abre cuando necesites desahogarte sin filtros</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('future')">
+                    <span class="envelope-icon">🌅</span>
+                    <span>Abre cuando pienses en todo lo bonito que viene para ti</span>
+                </button>
+                <button class="envelope-btn" onclick="openMessage('christmas')">
+                    <span class="envelope-icon">🎄</span>
+                    <span>Abre en Navidad para tu deseo especial de tu mejor amigo</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Descarga directa -->
+        <div class="footer-actions">
+            <button class="download-btn" onclick="downloadPage()">
+                💾 Guardar esta página como archivo HTML para conservarla siempre
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal de mensajes -->
+    <div class="modal-overlay" id="message-modal" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h3 id="modal-title">Para ti, Meli 🌹</h3>
+            <p id="modal-body"></p>
+            <button class="close-modal" onclick="closeModal()">Guardar en el corazón ❤️</button>
+        </div>
+    </div>
+
+
+    <!-- Lightbox para ver recuerdos en pantalla completa -->
+    <div class="lightbox-overlay" id="lightbox-modal" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Recuerdo ampliado">
+    </div>
+
+    <!-- Barra flotante de música -->
+    <div class="music-bar">
+        <button class="music-btn" id="play-pause-btn" onclick="toggleMusic()" title="Pausar / Reproducir">
+            ▶️
+        </button>
+        <div class="music-info">
+            <span class="music-title">Mitski - My Love Mine All Mine</span>
+            <span class="music-status" id="music-status-text">Cargando canción para Meli...</span>
+        </div>
+        <div class="equalizer paused" id="equalizer">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- Audio incrustado directamente en la página (funciona incluso sin internet) -->
+    <audio id="bg-audio" preload="auto" loop playsinline>
+        <source src="mitski.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // 1. Generar pétalos cayendo y destellos/copos navideños
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const petalCount = 24;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                const size = Math.random() * 14 + 10;
+                petal.style.width = size + 'px';
+                petal.style.height = (size * 0.75) + 'px';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 7 + 7) + 's';
+                petal.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(petal);
+            }
+
+            const snowSymbols = ['❄️', '✨', '❅'];
+            const snowCount = 16;
+            for (let i = 0; i < snowCount; i++) {
+                const flake = document.createElement('div');
+                flake.classList.add('snowflake');
+                flake.textContent = snowSymbols[i % snowSymbols.length];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 8 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                flake.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(flake);
+            }
+        }
+        createPetals();
+
+        // 2. Reproducción automática de Mitski - My Love Mine All Mine (audio incrustado)
+        const bgAudio = document.getElementById('bg-audio');
+        let isPlaying = false;
+        let interactionBound = false;
+
+        bgAudio.volume = 0.75;
+
+        bgAudio.addEventListener('play', () => {
+            updateMusicUI(true, "Mitski - My Love Mine All Mine 🌹");
+        });
+
+        bgAudio.addEventListener('pause', () => {
+            updateMusicUI(false, "En pausa");
+        });
+
+        function attemptAutoplay() {
+            const playPromise = bgAudio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    updateMusicUI(true, "Mitski - My Love Mine All Mine 🌹");
+                }).catch(() => {
+                    updateMusicUI(false, "Toca cualquier parte para escuchar 🎵");
+                    unlockOnFirstInteraction();
+                });
+            }
+        }
+
+        function unlockOnFirstInteraction() {
+            if (interactionBound) return;
+            interactionBound = true;
+            const resumeAudio = () => {
+                bgAudio.muted = false;
+                bgAudio.volume = 0.75;
+                bgAudio.play().then(() => {
+                    updateMusicUI(true, "Mitski - My Love Mine All Mine 🌹");
+                }).catch(() => {});
+                ['click', 'touchstart', 'keydown', 'pointerdown'].forEach(evt =>
+                    document.removeEventListener(evt, resumeAudio)
+                );
+            };
+            ['click', 'touchstart', 'keydown', 'pointerdown'].forEach(evt =>
+                document.addEventListener(evt, resumeAudio, { once: true })
+            );
+        }
+
+        function toggleMusic() {
+            if (bgAudio.paused) {
+                bgAudio.muted = false;
+                bgAudio.play().catch(() => {});
+            } else {
+                bgAudio.pause();
+            }
+        }
+
+        function updateMusicUI(playing, text) {
+            isPlaying = playing;
+            document.getElementById('play-pause-btn').textContent = playing ? '⏸️' : '▶️';
+            document.getElementById('music-status-text').textContent = text;
+            const eq = document.getElementById('equalizer');
+            if (playing) {
+                eq.classList.remove('paused');
+            } else {
+                eq.classList.add('paused');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', attemptAutoplay);
+        window.addEventListener('load', () => {
+            if (bgAudio.paused) attemptAutoplay();
+        });
+
+        // 3. Abrazo virtual
+        let hugCount = 0;
+        const hugMessages = [
+            "🫂 ¡Abrazo recibido, Meli! Respira hondo, todo va a estar bien.",
+            "🌹 Te mando toda mi buena energía hasta donde estás. ¡Eres muy fuerte!",
+            "❤️ Un abrazo de esos que reinician el alma. Aquí estoy para ti siempre.",
+            "✨ Aunque haya distancia, este abrazo lleva todo el cariño de tu mejor amigo."
+        ];
+
+        function sendVirtualHug() {
+            const feedback = document.getElementById('hug-feedback');
+            feedback.textContent = hugMessages[hugCount % hugMessages.length];
+            hugCount++;
+
+            // Lluvia de corazones y rosas
+            const icons = ['❤️', '🌹', '🫂', '💖', '✨'];
+            for (let i = 0; i < 12; i++) {
+                const el = document.createElement('div');
+                el.classList.add('floating-heart');
+                el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = (20 + Math.random() * 60) + 'vw';
+                el.style.top = (55 + Math.random() * 25) + 'vh';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2200);
+            }
+        }
+
+        // 4. Sobres interactivos "Abre cuando..."
+        const messages = {
+            sad: {
+                title: "🌧️ Cuando el corazón pese un poco...",
+                body: "Meli, sanar de una separación toma tiempo y está bien tener días bajos. No te exijas estar al 100% hoy. Solo recuerda que lo que terminó no define lo mucho que vales. Escríbeme cuando quieras desahogarte, no tienes que cargar con todo tú sola."
+            },
+            alone: {
+                title: "🌙 Cuando sientas que estás sola...",
+                body: "Mira tu teléfono y acuérdate de que tienes un mejor amigo que siempre va a hacerse un espacio para ti. No importa la hora ni la distancia: mi chat siempre es tu lugar seguro."
+            },
+            video: {
+                title: "📱 Sobre tus videos diarios...",
+                body: "Cada video de nuestra amistad que me mandas a diario me alegra el día muchísimo. Gracias por tenerme tan presente y por construir una amistad tan bonita conmigo, Meli."
+            },
+            doubt: {
+                title: "🌹 Cuando dudes de cuánto vales...",
+                body: "Eres leal, escuchas con el corazón, acompañas en los momentos difíciles y tienes una esencia única. Quien te tiene en su vida tiene un tesoro enorme, y yo soy súper afortunado de ser tu mejor amigo."
+            },
+            sleep: {
+                title: "🌌 Cuando la mente no quiera descansar...",
+                body: "Respira profundo, Meli. Suelta por un ratito todo lo que te preocupa hoy. Mañana será otro día y no tienes que resolverlo todo esta noche. Si necesitas hablar hasta que te dé sueño, mándame un mensaje."
+            },
+            happy: {
+                title: "✨ ¡Cuéntamelo todo!",
+                body: "Me encanta verte feliz y celebrar cada cosa buena que te pasa, por chiquita o grande que sea. Mándame mensaje ya mismo porque quiero alegrarme contigo."
+            },
+            distance: {
+                title: "🗺️ Aunque estemos lejos...",
+                body: "A veces da rabia que haya kilómetros de por medio, pero nuestra amistad demuestra que el cariño real no necesita estar en el mismo lugar para sentirse fuerte. Algún día nos daremos ese abrazo en persona."
+            },
+            cry: {
+                title: "🫂 Aquí puedes soltarlo todo...",
+                body: "Así como tú me escuchaste cuando te conté mis problemas, yo siempre voy a estar para ti sin juzgarte ni apurarte. Si quieres llorar, enojarte o solo mandar audios largos, aquí estoy."
+            },
+            future: {
+                title: "🌅 Lo mejor todavía está por llegar...",
+                body: "Después de cada tormenta siempre vuelve a salir el sol, Meli. Vienen días más tranquilos, risas nuevas y cosas muy bonitas para ti, y yo voy a estar a tu lado viéndote brillar."
+            },
+            christmas: {
+                title: "🎄 ¡Feliz Navidad, mi Meli! 🎁",
+                body: "Este regalo es para recordarte que nuestra amistad es uno de los mejores regalos que me dio la vida. Que esta Navidad te traiga mucha calma, abrazos sinceros, risas infinitas y un año nuevo lleno de cosas hermosas. ¡Te quiero muchísimo, mejor amiga!"
+            }
+        };
+
+        function openMessage(key) {
+            const modal = document.getElementById('message-modal');
+            document.getElementById('modal-title').textContent = messages[key].title;
+            document.getElementById('modal-body').textContent = messages[key].body;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('message-modal').classList.remove('active');
+        }
+
+        // 5. Descargar HTML limpio para compartir
+        function downloadPage() {
+            const htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Feliz_Navidad_Melany_Meli_Siempre_Contigo.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 6. Lightbox para ampliar fotos de recuerdos
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = src;
+            lb.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.remove('active');
+        }
+
+    </script>
+</body>
+</html>
