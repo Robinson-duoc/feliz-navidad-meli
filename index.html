@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Navidad, Melany (Meli) 🎄🌹 — Siempre Contigo</title>
+    <title>Feliz Navidad y Año Nuevo, Melany (Meli) 🎄🎆 — Siempre Contigo</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -791,9 +791,250 @@
             left: 0;
             overflow: hidden;
         }
+
+        /* Sección Especial de Año Nuevo 2027 */
+        .newyear-card {
+            background: linear-gradient(145deg, rgba(158, 25, 51, 0.42), rgba(31, 7, 12, 0.9), rgba(114, 58, 22, 0.35));
+            border: 1.5px solid rgba(244, 192, 149, 0.55);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .newyear-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(244, 192, 149, 0.25), rgba(217, 43, 75, 0.3));
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
+        }
+
+        .newyear-wishes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 22px 0;
+            text-align: left;
+        }
+
+        .wish-item {
+            background: rgba(31, 7, 12, 0.72);
+            border: 1px solid rgba(244, 192, 149, 0.3);
+            border-radius: 16px;
+            padding: 16px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .wish-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold-accent);
+        }
+
+        .wish-item .wish-icon {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .wish-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-accent);
+            font-size: 1.08rem;
+            margin-bottom: 4px;
+        }
+
+        .wish-item p {
+            font-size: 0.9rem;
+            color: #ffe5ec;
+        }
+
+        .toast-btn {
+            background: linear-gradient(135deg, #f4c095, #d92b4b);
+            color: #1f070c;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(244, 192, 149, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .toast-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 28px rgba(244, 192, 149, 0.55);
+        }
+
+        #toast-feedback {
+            margin-top: 14px;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--gold-accent);
+            min-height: 26px;
+        }
+
+        /* Contadores de Año Nuevo y Amistad */
+        .counters-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 22px 0;
+        }
+
+        .countdown-box {
+            background: rgba(23, 4, 8, 0.78);
+            border: 1px solid rgba(244, 192, 149, 0.45);
+            border-radius: 20px;
+            padding: 20px 16px;
+            box-shadow: inset 0 0 20px rgba(244, 192, 149, 0.08);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-accent);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(60px, 1fr));
+            gap: 12px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .time-block {
+            background: linear-gradient(160deg, rgba(158, 25, 51, 0.45), rgba(31, 7, 12, 0.95));
+            border: 1px solid rgba(244, 192, 149, 0.4);
+            border-radius: 14px;
+            padding: 12px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+        }
+
+        .time-value {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 4vw, 2.3rem);
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 12px rgba(244, 192, 149, 0.5);
+            line-height: 1.1;
+        }
+
+        .time-unit {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--rose-blush);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .newyear-live-msg {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.45rem;
+            color: var(--gold-accent);
+            padding: 12px 10px;
+        }
+
+        .friendship-stat {
+            font-size: 0.95rem;
+            color: #ffe5ec;
+            background: rgba(217, 43, 75, 0.16);
+            border: 1px dashed rgba(255, 117, 143, 0.45);
+            border-radius: 14px;
+            padding: 12px 16px;
+        }
+
+        .friendship-stat strong {
+            color: var(--gold-accent);
+        }
+
+        /* Lienzo de fuegos artificiales a pantalla completa */
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 90;
+        }
+
+        /* Carta larga de Año Nuevo 2027 */
+        .newyear-letter {
+            text-align: left;
+            background: rgba(23, 4, 8, 0.72);
+            border: 1px solid rgba(244, 192, 149, 0.38);
+            border-radius: 20px;
+            padding: 26px 24px;
+            margin: 22px 0;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        .newyear-letter h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-accent);
+            font-size: 1.38rem;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .newyear-letter p {
+            color: #ffe5ec;
+            font-size: 1.02rem;
+            margin-bottom: 14px;
+            line-height: 1.72;
+        }
+
+        .newyear-letter p:last-child {
+            margin-bottom: 0;
+        }
+
+        .ny-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .firework-btn {
+            background: linear-gradient(135deg, rgba(244, 192, 149, 0.2), rgba(217, 43, 75, 0.45));
+            color: var(--gold-accent);
+            border: 1.5px solid var(--gold-accent);
+            padding: 13px 24px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            font-family: 'Quicksand', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .firework-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(244, 192, 149, 0.35), rgba(217, 43, 75, 0.7));
+            box-shadow: 0 8px 22px rgba(244, 192, 149, 0.35);
+        }
     </style>
 </head>
 <body>
+
+    <!-- Lienzo de fuegos artificiales -->
+    <canvas id="fireworks-canvas"></canvas>
 
     <!-- Pétalos de rosa cayendo -->
     <div id="petals-container"></div>
@@ -846,7 +1087,7 @@
                     Hice este rincón especialmente para ti porque quiero que, sin importar qué día sea ni cómo te sientas hoy, tengas un lugar al que volver para recordar que <strong>nunca estás sola</strong>.
                 </p>
                 <p>
-                    Desde el <strong>5 de septiembre de 2026</strong>, (esta es la quinta vez que cambio cosas xdS) el día en que empezó nuestra primera conversación, te convertiste en una persona súper especial en mi vida. Admiro muchísimo la forma en que siempre sigues adelante, tu energía bonita y esa luz tan genuina que transmites incluso en los días nublados. Mereces solo paz, alegría sincera y personas que valoren el enorme corazón que tienes.
+                    Desde el <strong>5 de septiembre de 2026</strong>, el día en que empezó nuestra primera conversación, te convertiste en una persona súper especial en mi vida. Admiro muchísimo la forma en que siempre sigues adelante, tu energía bonita y esa luz tan genuina que transmites incluso en los días nublados. Mereces solo paz, alegría sincera y personas que valoren el enorme corazón que tienes.
                 </p>
                 <div class="letter-highlight">
                     “Gracias por escuchar mis problemas sin juzgarme, por quedarte cuando las cosas se ponían complicadas y por cada video de amistad que me mandas a diario. Cada uno de esos detallitos me saca una sonrisa y me recuerda la suerte que tengo de llamarte mi mejor amiga.”
@@ -1083,7 +1324,128 @@
                     <span class="envelope-icon">🎄</span>
                     <span>Abre en Navidad para tu deseo especial de tu mejor amigo</span>
                 </button>
+                <button class="envelope-btn" onclick="openMessage('newyear')">
+                    <span class="envelope-icon">🎆</span>
+                    <span>Abre en Año Nuevo para tu mensaje especial del 2027</span>
+                </button>
             </div>
+        </section>
+
+                <!-- Sección Especial de Año Nuevo 2027 -->
+        <section class="card newyear-card">
+            <div class="newyear-badge">🥂✨ Especial de Año Nuevo • 2027 ✨🥂</div>
+            <h2 class="section-title" style="justify-content: center; color: var(--gold-accent);">🎆 ¡Feliz Año Nuevo 2027, Meli!</h2>
+            <p style="color: #ffe5ec; max-width: 680px; margin: 0 auto 10px; font-size: 1.04rem;">
+                Cerramos el 2026 con uno de los regalos más lindos que me dio la vida: haberte conocido aquel <strong>5 de septiembre de 2026</strong>. Para este nuevo año que comienza, quiero brindar por todo lo bonito que mereces:
+            </p>
+
+            <!-- Contadores en tiempo real -->
+            <div class="counters-wrapper">
+                <!-- Cuenta regresiva a Año Nuevo 2027 -->
+                <div class="countdown-box" id="ny-countdown-box">
+                    <div class="countdown-label" id="ny-countdown-title">⏳ Cuenta regresiva para el 2027</div>
+                    <div class="countdown-grid" id="ny-countdown-grid">
+                        <div class="time-block">
+                            <span class="time-value" id="cd-days">00</span>
+                            <span class="time-unit">Días</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="cd-hours">00</span>
+                            <span class="time-unit">Horas</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="cd-minutes">00</span>
+                            <span class="time-unit">Min</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="cd-seconds">00</span>
+                            <span class="time-unit">Seg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contador de tiempo de amistad desde el 5 de septiembre de 2026 -->
+                <div class="countdown-box" style="border-color: rgba(255, 117, 143, 0.45);">
+                    <div class="countdown-label" style="color: var(--rose-blush);">🌹 Tiempo desde nuestra primera conversación</div>
+                    <div class="countdown-grid">
+                        <div class="time-block">
+                            <span class="time-value" id="fr-days">0</span>
+                            <span class="time-unit">Días</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="fr-hours">00</span>
+                            <span class="time-unit">Horas</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="fr-minutes">00</span>
+                            <span class="time-unit">Min</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time-value" id="fr-seconds">00</span>
+                            <span class="time-unit">Seg</span>
+                        </div>
+                    </div>
+                    <p class="friendship-stat" style="margin-top: 14px;">
+                        Desde el <strong>5 de septiembre de 2026</strong> sumando risas, charlas y videos diarios contigo ✨
+                    </p>
+                </div>
+            </div>
+
+                        <!-- Carta larga de Año Nuevo 2027 -->
+            <div class="newyear-letter">
+                <h3>💌 Una carta larga para despedir el 2026 y recibir el 2027 contigo</h3>
+                <p>
+                    Mi querida <strong>Meli</strong>,
+                </p>
+                <p>
+                    Mientras el reloj se acerca a la medianoche para despedir este <strong>2026</strong> y darle la bienvenida al <strong>2027</strong>, no quería dejar pasar este momento sin sentarme a escribirte con calma lo profundamente agradecido que estoy de que la vida nos haya cruzado. Si pienso en las mejores cosas que me pasaron este año, sin dudarlo un segundo apareces tú y aquel <strong>5 de septiembre de 2026</strong>, cuando me animé a salir de mi zona de confort para mandarte ese primer mensaje. Jamás imaginé que algo tan simple iba a terminar regalándome una amistad tan real, tan bonita y tan valiosa como la que tenemos hoy.
+                </p>
+                <p>
+                    A lo largo de estos meses me demostraste qué significa tener a alguien de verdad en tu vida. Gracias por cada audio largo, por cada risa inesperada, por cada meme que nos saca una carcajada y por cada video diario de amistad que me mandas con tanto cariño. Gracias por presumir nuestra amistad sin miedo, por esa carta de cumpleaños que todavía guardo como un tesoro y, sobre todo, por haberte quedado a escucharme cuando las cosas se ponían complicadas. Aunque haya kilómetros entre nosotros, tu forma de ser tan genuina, leal y con un corazón tan gigante hace que te sienta cerquita en cada momento importante.
+                </p>
+                <p>
+                    Sé que a veces los años vienen con días luminosos y otros un poco más grises, con momentos en los que una siente que todo pesa más de la cuenta o que el cansancio gana. Por eso hoy, antes de que empiece un nuevo capítulo, quiero recordarte lo muchísimo que admiro tu fuerza, tu forma de seguir adelante y esa luz tan especial que transmites incluso sin darte cuenta. Ojalá nunca dudes de todo lo que vales, porque eres una persona increíble que merece solo cosas bonitas, calma en la mente, abrazos sinceros y gente que cuide tu sonrisa como el tesoro que es.
+                </p>
+                <p>
+                    Para este <strong>2027</strong> que está por comenzar, mis deseos para ti son infinitos: que te sobre la salud, la paz y los motivos reales para sonreír todos los días. Que cada meta que te propongas —por grande o chiquita que sea— se vaya cumpliendo paso a paso; que te atrevas a soñar en grande, que conozcas lugares lindos, que tengas noches tranquilas sin sobrepensar y que el universo te devuelva multiplicado todo el cariño bonito que tú siempre das a los demás.
+                </p>
+                <p>
+                    Y pase lo que pase en estos doce meses que vienen, guarda esta promesa contigo: aquí voy a seguir siendo tu mejor amigo incondicional. En los días en los que todo brille y te sientas en la cima del mundo, voy a ser el primero en aplaudirte y celebrarte cada logro; y en los días difíciles, pesados o silenciosos, mi chat siempre va a estar abierto para ti, sin juzgarte, sin apurarte y listo para recordarte que <strong>nunca estás sola</strong>. Algún día nos daremos ese abrazo en persona y nos reiremos recordando todas las charlas que nos trajeron hasta ahí.
+                </p>
+                <div class="letter-highlight" style="border-left-color: var(--gold-accent); background: rgba(244, 192, 149, 0.14);">
+                    “Brindo por el 5 de septiembre de 2026, por cada charla, video y risa que compartimos este año, y por todos los recuerdos que todavía nos falta crear en el 2027. En esta y en cada vida, te elegiría siempre como mi mejor amiga. ¡Feliz Año Nuevo, Meli!”
+                </div>
+                <p style="text-align: right; color: var(--gold-accent); font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-top: 12px;">
+                    Con todo mi cariño, hoy, mañana y todo el 2027, tu mejor amigo Robinson 🎆🥂🌹
+                </p>
+            </div>
+
+            <div class="newyear-wishes">
+                <div class="wish-item">
+                    <span class="wish-icon">🕊️</span>
+                    <h4>Paz y calma</h4>
+                    <p>Que cada día del 2027 te traiga tranquilidad en el corazón y razones reales para sonreír.</p>
+                </div>
+                <div class="wish-item">
+                    <span class="wish-icon">🌟</span>
+                    <h4>Metas cumplidas</h4>
+                    <p>Que todo lo que sueñas se vaya haciendo realidad paso a paso, y yo esté ahí para celebrarlo.</p>
+                </div>
+                <div class="wish-item">
+                    <span class="wish-icon">💛</span>
+                    <h4>Nuestra amistad</h4>
+                    <p>Más risas, más videos diarios, más charlas eternas y seguir siendo los mejores amigos pase lo que pase.</p>
+                </div>
+            </div>
+            <div class="ny-actions">
+                <button class="toast-btn" onclick="celebrateNewYear()">
+                    🥂 Brindis virtual por un 2027 increíble juntos ✨
+                </button>
+                <button class="firework-btn" onclick="launchFireworksShow()">
+                    🎆 ¡Lanzar fuegos artificiales!
+                </button>
+            </div>
+            <div id="toast-feedback"></div>
         </section>
 
         <!-- Descarga directa -->
@@ -1299,6 +1661,10 @@
             christmas: {
                 title: "🎄 ¡Feliz Navidad, mi Meli! 🎁",
                 body: "Este regalo es para recordarte que nuestra amistad es uno de los mejores regalos que me dio la vida. Que esta Navidad te traiga mucha calma, abrazos sinceros, risas infinitas y un año nuevo lleno de cosas hermosas. ¡Te quiero muchísimo, mejor amiga!"
+            },
+            newyear: {
+                title: "🎆 ¡Feliz Año Nuevo 2027, Meli! 🥂",
+                body: "Gracias por hacer que la recta final del 2026 fuera mucho más bonita desde el 5 de septiembre. En este 2027 mi promesa sigue igual: siempre vas a tener un mejor amigo aquí para escucharte, reír contigo y apoyarte en cada paso. ¡Que sea tu mejor año, Meli!"
             }
         };
 
@@ -1338,6 +1704,162 @@
             document.getElementById('lightbox-modal').classList.remove('active');
         }
 
+
+        // 7. Celebración / Brindis de Año Nuevo 2027
+        let toastCount = 0;
+        const toastMessages = [
+            "🥂 ¡Salud, Meli! Por un 2027 lleno de paz, risas y nuestra amistad intacta ✨",
+            "🎆 ¡Feliz Año Nuevo! Que cada mes te sorprenda con cosas hermosas 💛",
+            "🍾 Un brindis a la distancia por mi mejor amiga favorita en el mundo 🌹",
+            "✨ Que el 2027 nos traiga muchísimos recuerdos más juntos, ¡te quiero muchísimo!"
+        ];
+
+        function celebrateNewYear() {
+            launchFireworksShow();
+            const feedback = document.getElementById('toast-feedback');
+            feedback.textContent = toastMessages[toastCount % toastMessages.length];
+            toastCount++;
+
+            const icons = ['🎆', '✨', '🥂', '🎉', '💛', '🌹'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('div');
+                el.classList.add('floating-heart');
+                el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = (15 + Math.random() * 70) + 'vw';
+                el.style.top = (55 + Math.random() * 25) + 'vh';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2200);
+            }
+        }
+
+        // 8. Contadores en tiempo real (Año Nuevo 2027 y tiempo de amistad desde 5 sep 2026)
+        function padZero(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        function updateCounters() {
+            const now = new Date();
+
+            // A) Cuenta regresiva hacia el 1 de enero de 2027 00:00:00 (hora local)
+            const target2027 = new Date(2027, 0, 1, 0, 0, 0);
+            const diffNY = target2027 - now;
+            const nyTitle = document.getElementById('ny-countdown-title');
+            const nyGrid = document.getElementById('ny-countdown-grid');
+
+            if (diffNY > 0) {
+                const days = Math.floor(diffNY / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diffNY / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diffNY / (1000 * 60)) % 60);
+                const seconds = Math.floor((diffNY / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = padZero(days);
+                document.getElementById('cd-hours').textContent = padZero(hours);
+                document.getElementById('cd-minutes').textContent = padZero(minutes);
+                document.getElementById('cd-seconds').textContent = padZero(seconds);
+            } else {
+                nyTitle.textContent = "🎉 ¡YA LLEGÓ EL 2027! 🎉";
+                nyGrid.outerHTML = '<div class="newyear-live-msg">✨ ¡Feliz Año Nuevo 2027, Meli! Brindemos por todo lo bonito que viene 🥂💛</div>';
+                if (!window.fw2027Launched) { window.fw2027Launched = true; launchFireworksShow(); }
+            }
+
+            // B) Tiempo transcurrido desde el 5 de septiembre de 2026 00:00:00
+            const friendshipStart = new Date(2026, 8, 5, 0, 0, 0);
+            const diffFr = Math.max(0, now - friendshipStart);
+            const frDays = Math.floor(diffFr / (1000 * 60 * 60 * 24));
+            const frHours = Math.floor((diffFr / (1000 * 60 * 60)) % 24);
+            const frMinutes = Math.floor((diffFr / (1000 * 60)) % 60);
+            const frSeconds = Math.floor((diffFr / 1000) % 60);
+
+            document.getElementById('fr-days').textContent = frDays;
+            document.getElementById('fr-hours').textContent = padZero(frHours);
+            document.getElementById('fr-minutes').textContent = padZero(frMinutes);
+            document.getElementById('fr-seconds').textContent = padZero(frSeconds);
+        }
+
+        updateCounters();
+        setInterval(updateCounters, 1000);
+
+        // 9. Fuegos artificiales en Canvas (reales, fluidos y a pantalla completa)
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fwParticles = [];
+        let fwAnimationId = null;
+
+        function resizeFwCanvas() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFwCanvas);
+        resizeFwCanvas();
+
+        const fwColors = ['#f4c095', '#ff758f', '#ffb3c1', '#ffd166', '#ffffff', '#ff4d6d', '#a8dadc'];
+
+        function createFireworkBurst(x, y, count = 48) {
+            const baseColor = fwColors[Math.floor(Math.random() * fwColors.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+                const speed = Math.random() * 4.5 + 1.8;
+                fwParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.011,
+                    color: Math.random() > 0.3 ? baseColor : fwColors[Math.floor(Math.random() * fwColors.length)],
+                    size: Math.random() * 2.6 + 1.4
+                });
+            }
+            if (!fwAnimationId) {
+                animateFireworks();
+            }
+        }
+
+        function animateFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+            for (let i = fwParticles.length - 1; i >= 0; i--) {
+                const p = fwParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.045; // gravedad suave
+                p.vx *= 0.985;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    fwParticles.splice(i, 1);
+                    continue;
+                }
+
+                fwCtx.save();
+                fwCtx.globalAlpha = p.alpha;
+                fwCtx.fillStyle = p.color;
+                fwCtx.shadowBlur = 10;
+                fwCtx.shadowColor = p.color;
+                fwCtx.beginPath();
+                fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                fwCtx.fill();
+                fwCtx.restore();
+            }
+
+            if (fwParticles.length > 0) {
+                fwAnimationId = requestAnimationFrame(animateFireworks);
+            } else {
+                fwAnimationId = null;
+                fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            }
+        }
+
+        function launchFireworksShow() {
+            const bursts = 6;
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => {
+                    const x = window.innerWidth * (0.15 + Math.random() * 0.7);
+                    const y = window.innerHeight * (0.12 + Math.random() * 0.42);
+                    createFireworkBurst(x, y, 52);
+                }, i * 320);
+            }
+        }
     </script>
 </body>
 </html>
